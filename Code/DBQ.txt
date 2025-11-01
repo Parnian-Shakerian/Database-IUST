@@ -1,0 +1,69 @@
+CREATE TABLE `BOOK` (
+  `Book_id` INT UNSIGNED NOT NULL UNIQUE,
+  `Title` VARCHAR(100),
+  `Publisher_name` INT NOT NULL,
+  PRIMARY KEY (`Book_id`),
+  FOREIGN KEY (`Publisher_name`) REFERENCES `PUBLISHER`(`Name`)
+   ON UPDATE CASCADE    ON DELETE SET NULL
+);
+
+CREATE TABLE `BOOK_AUTHOR` (
+  `Book_id` INT UNSIGNED NOT NULL UNIQUE,
+  `Author_name` VARCHAR(100) NOT NULL,
+  PRIMARY KEY (`Author_name`),
+  FOREIGN KEY (`Book_id`) REFERENCES `BOOK`(`Book_id`)
+    ON UPDATE CASCADE    ON DELETE CASCADE
+);
+
+
+CREATE TABLE `PUBLISHER` (
+  `Name` VARCHAR(100) NOT NULL UNIQUE,
+  `Address` VARCHAR(255),
+  `Phone` VARCHAR(14),
+  PRIMARY KEY (`Name`)
+);
+
+
+CREATE TABLE `BOOK_COPIES` (
+  `Book_id` INT UNSIGNED NOT NULL,
+  `Branch_id` VARCHAR(100) NOT NULL,
+  `No_of_copies` INT UNSIGNED,
+  PRIMARY KEY (`Book_id`,`Branch_id`),
+  FOREIGN KEY (`Book_id`) REFERENCES `BOOK`(`Book_id`)
+    ON UPDATE CASCADE    ON DELETE CASCADE,
+  FOREIGN KEY (`Branch_id`) REFERENCES `BRANCH`(`Branch_id`)
+    ON UPDATE CASCADE    ON DELETE CASCADE
+);
+
+
+CREATE TABLE `BOOK_LOANS` (
+  `Book_id` INT UNSIGNED NOT NULL,
+  `Branch_id` VARCHAR(255) NOT NULL,
+  `Card_no` INT NOT NULL,
+  `Date_out` TIMESTAMP NOT NULL,
+  `Due_date` TIMESTAMP, 
+  PRIMARY KEY (`Book_id`, `Branch_id`, `Card_no`),
+  FOREIGN KEY (`Book_id`) REFERENCES `BOOK`(`Book_id`)
+    ON UPDATE CASCADE    ON DELETE CASCADE,
+  FOREIGN KEY (`Branch_id`) REFERENCES `BRANCH`(`Branch_id`)
+    ON UPDATE CASCADE    ON DELETE CASCADE,
+  FOREIGN KEY (`Card_no`) REFERENCES `BORROWER`(`Card_no`)
+    ON UPDATE CASCADE    ON DELETE CASCADE
+);
+
+
+CREATE TABLE `LIBRARY_BRANCH` (
+  `Branch_id` INT UNSIGNED NOT NULL,
+  `Branch_name` VARCHAR(100),
+  `Address` VARCHAR(500),
+  PRIMARY KEY (`Branch_id`)
+);
+
+
+CREATE TABLE `BORROWER` (
+  `Card_no` INT UNSIGNED NOT NULL,
+  `Name` VARCHAR(100),
+  `Address` VARCHAR(500),
+  `Phone` VARCHAR(14),
+  PRIMARY KEY (`Card_no`)
+);
